@@ -19,10 +19,6 @@ data "aws_iam_policy_document" "eks_cluster_autoscaler_assume_role_policy" {
 resource "aws_iam_role" "eks_cluster_autoscaler" {
   assume_role_policy = data.aws_iam_policy_document.eks_cluster_autoscaler_assume_role_policy.json
   name               = "eks-cluster-autoscaler"
-}
-
-resource "aws_iam_policy" "eks_cluster_autoscaler" {
-  name = "eks-cluster-autoscaler"
 
   policy = jsonencode({
     Statement = [{
@@ -46,5 +42,3 @@ resource "aws_iam_role_policy_attachment" "eks_cluster_autoscaler_attach" {
   role       = aws_iam_role.eks_cluster_autoscaler.name
   policy_arn = aws_iam_policy.eks_cluster_autoscaler.arn
 }
-
-
