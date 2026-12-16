@@ -1,5 +1,5 @@
 variable "region" {
-    default = "us-west-2"
+    default = "us-est-1"
 }
 variable "customer" {
     default = "dvs"
